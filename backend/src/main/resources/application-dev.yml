@@ -1,0 +1,12 @@
+spring:
+  jpa:
+    show-sql: true
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:sigeli_dev}
+    username: ${DB_USER:sigeli_dev}
+    password: ${DB_PASSWORD:sigeli_dev}
+
+logging:
+  level:
+    com.sigeli: DEBUG
+    org.springframework.security: DEBUG
