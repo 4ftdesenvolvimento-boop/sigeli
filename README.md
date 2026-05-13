@@ -52,9 +52,32 @@ npm run dev
 O frontend sobe em `http://localhost:5173`.
 - Dashboard: `http://localhost:5173/dashboard`
 
-### docker-compose
+### Docker Compose (todos os serviços)
 
-*Preenchido pela issue de DevOps ([SIG-3](/SIG/issues/SIG-3)) — ver docker-compose.yml quando disponível.*
+Sobe Postgres 16 + Backend (Spring Boot) + Frontend (Nginx) com um único comando.
+
+```bash
+# 1. Copie e preencha as variáveis de ambiente
+cp .env.example .env
+# Edite .env: defina POSTGRES_PASSWORD e JWT_SECRET com valores reais
+
+# 2. Suba todos os serviços
+docker compose up --build
+
+# 3. Smoke tests
+curl http://localhost:8080/actuator/health   # deve retornar {"status":"UP",...}
+curl -I http://localhost/                    # deve retornar HTTP 200
+```
+
+> **Parar e remover containers** (dados persistem no volume `postgres_data`):
+> ```bash
+> docker compose down
+> ```
+>
+> **Remover também o volume de dados** (apaga o banco):
+> ```bash
+> docker compose down -v
+> ```
 
 ---
 
